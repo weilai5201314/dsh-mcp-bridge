@@ -1,0 +1,4 @@
+{
+  "title": "External Agent Bridge",
+  "description": "Expose DSH to external agents over MCP: auto-register caller identities, configure per-agent models and permission presets, and inspect or manage external sessions in a split native chat view."
+}

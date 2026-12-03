@@ -1,0 +1,65 @@
+{
+  "name": "@local/dsh-mcp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "weilai5201314",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/weilai5201314/dsh-mcp-bridge.git"
+  },
+  "homepage": "https://github.com/weilai5201314/dsh-mcp-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/weilai5201314/dsh-mcp-bridge/issues"
+  },
+  "description": "External Agent MCP bridge & control panel for DeepSeek Harness: auto-registers external MCP callers, manages per-agent models and permissions, and inspects external conversations in a split native chat view.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "mcp-server.mjs",
+    "cordis.patch.yml",
+    "daemon.patch.yml",
+    "locale/*.json",
+    "docs/images/*.png",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
