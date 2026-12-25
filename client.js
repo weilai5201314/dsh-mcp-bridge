@@ -889,7 +889,7 @@ body[data-ds-dark-theme] .dmb-shell {
         try {
           const [bridgeRes, catRes] = await Promise.all([
             callBridgeApi('GET'),
-            ctx.remote.session.modelCatalog().catch(() => null),
+            ctx.remote.models.catalog().catch(() => null),
           ]);
           setSnapshot((prev) => {
             if (prev && prev.state && prev.state.ui && bridgeRes && bridgeRes.state && ((silent && uiPendingRef.current > 0) || !bridgeRes.state.ui)) {
@@ -1623,7 +1623,7 @@ body[data-ds-dark-theme] .dmb-shell {
     }
 
     return {
-      inject: ['slots', 'locale', 'remote', 'remote.session', 'sessions'],
+      inject: ['slots', 'locale', 'remote', 'remote:models', 'sessions'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, STRINGS), 'dsh-mcp-bridge: locale');
         const t = ctx.locale.bind(NS);
